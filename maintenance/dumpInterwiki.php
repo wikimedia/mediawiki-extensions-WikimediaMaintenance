@@ -55,7 +55,7 @@ class DumpInterwiki extends Maintenance {
 	/**
 	 * Returns an array of multi-language sites
 	 * db suffix => db suffix, iw prefix, hostname
-	 * @return array
+	 * @return WMFSite[]
 	 */
 	protected function getSites() {
 		return [
@@ -74,7 +74,7 @@ class DumpInterwiki extends Maintenance {
 	/**
 	 * Returns an array of extra global interwiki links that can't be in the
 	 * intermap for some reason
-	 * @return array
+	 * @return array[]
 	 */
 	protected function getExtraLinks() {
 		return [
@@ -99,7 +99,7 @@ class DumpInterwiki extends Maintenance {
 	/**
 	 * Site overrides for wikis whose DB names end in 'wiki' but that really belong
 	 * to another site
-	 * @var array
+	 * @var string[][]
 	 */
 	protected static $siteOverrides = [
 		'sourceswiki' => [ 'wikisource', 'en' ],
@@ -108,7 +108,7 @@ class DumpInterwiki extends Maintenance {
 	/**
 	 * Language aliases, usually configured as redirects to the real wiki in apache
 	 * Interlanguage links are made directly to the real wiki
-	 * @var array
+	 * @var array<string,string>
 	 */
 	protected static $languageAliases = [
 		# Nasty legacy codes
@@ -137,7 +137,7 @@ class DumpInterwiki extends Maintenance {
 	/**
 	 * Special case prefix rewrites, for the benefit of Swedish which uses s:t
 	 * as an abbreviation for saint
-	 * @var array
+	 * @var string[][]
 	 */
 	protected static $prefixRewrites = [
 		'svwiki' => [ 's' => 'src' ],
@@ -148,7 +148,7 @@ class DumpInterwiki extends Maintenance {
 	 * Useful for chapter wikis (e.g. brwikimedia (Brazil chapter) has nothing to
 	 *   do with br language (Breton), interwikis like w: should point to
 	 *   Portuguese projects instead)
-	 * @var array
+	 * @var string[][]
 	 */
 	protected static $languageOverrides = [
 		'wikimedia' => [
@@ -192,7 +192,7 @@ class DumpInterwiki extends Maintenance {
 	/**
 	 * Additional links to provide for the needs of the different projects
 	 * @param string $project The site (e.g. wikibooks)
-	 * @return array
+	 * @return array[]
 	 */
 	protected function getAdditionalLinks( $project ) {
 		switch ( $project ) {
@@ -368,9 +368,6 @@ class DumpInterwiki extends Maintenance {
 					$this->makeLink( [ 'iw_prefix' => $db, 'iw_url' => "wiki" ], "__sites" )
 				);
 				// Links to multilanguage sites
-				/**
-				 * @var $targetSite WMFSite
-				 */
 				foreach ( $sites as $targetSite ) {
 					$lateralLang = 'en';
 					// Check for language overrides
@@ -468,7 +465,7 @@ class DumpInterwiki extends Maintenance {
 	 *
 	 * @param WMFSite &$site
 	 * @param string $source
-	 * @return array
+	 * @return array<string,string>
 	 */
 	private function makeLanguageLinks( &$site, $source ) {
 		$links = [];
@@ -509,7 +506,7 @@ class DumpInterwiki extends Maintenance {
 	/**
 	 * @param array $entry
 	 * @param string $source
-	 * @return array
+	 * @return array<string,string>
 	 */
 	private function makeLink( $entry, $source ) {
 		if ( isset( self::$prefixRewrites[$source] )
