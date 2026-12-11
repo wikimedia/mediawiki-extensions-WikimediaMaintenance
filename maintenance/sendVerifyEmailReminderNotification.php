@@ -1,9 +1,9 @@
 <?php
 
-use MediaWiki\CheckUser\Services\CheckUserCentralIndexLookup;
 use MediaWiki\Extension\CentralAuth\CentralAuthDatabaseManager;
 use MediaWiki\Extension\CentralAuth\CentralAuthServices;
 use MediaWiki\Extension\CentralAuth\User\GlobalUserSelectQueryBuilderFactory;
+use MediaWiki\Extension\CheckUser\Services\CheckUserCentralIndexLookup;
 use MediaWiki\Extension\Notifications\Controller\NotificationController;
 use MediaWiki\Extension\Notifications\Jobs\NotificationJob;
 use MediaWiki\Extension\Notifications\Model\Event;
