@@ -1,6 +1,6 @@
 <?php
 
-use MediaWiki\Deferred\LinksUpdate\TemplateLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Maintenance\Maintenance;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Page\LinkBatch;
@@ -54,7 +54,7 @@ class MakeDumpList extends Maintenance {
 
 	public function doBatch( LinkBatch $linkBatch ) {
 		$dbr = $this->getServiceContainer()->getConnectionProvider()->getReplicaDatabase(
-			TemplateLinksTable::VIRTUAL_DOMAIN
+			VirtualDomains::LINKS
 		);
 		$linksMigration = $this->getServiceContainer()->getLinksMigration();
 		$queryInfo = $linksMigration->getQueryInfo( 'templatelinks' );
