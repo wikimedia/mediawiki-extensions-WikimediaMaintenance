@@ -1,6 +1,6 @@
 <?php
 
-use MediaWiki\Extension\CentralAuth\CentralAuthDatabaseManager;
+use MediaWiki\Extension\CentralAuth\CentralAuthConnectionProvider;
 use MediaWiki\Extension\CentralAuth\CentralAuthServices;
 use MediaWiki\Extension\CentralAuth\User\GlobalUserSelectQueryBuilderFactory;
 use MediaWiki\Extension\CheckUser\Services\CheckUserCentralIndexLookup;
@@ -24,7 +24,7 @@ require_once __DIR__ . '/WikimediaMaintenance.php';
 class SendVerifyEmailReminderNotification extends Maintenance {
 
 	private GlobalUserSelectQueryBuilderFactory $globalUserSelectQueryBuilderFactory;
-	private CentralAuthDatabaseManager $centralAuthDatabaseManager;
+	private CentralAuthConnectionProvider $centralAuthDatabaseManager;
 	private JobQueueGroupFactory $jobQueueGroupFactory;
 	private ActorStoreFactory $actorStoreFactory;
 	private LoggerInterface $logger;
